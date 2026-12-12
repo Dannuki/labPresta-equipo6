@@ -206,6 +206,7 @@ public class PrestamoService {
                 continue;
             }
             LocalDate limite = LocalDate.parse(p.getFechaLimite());
+            
             if (limite.isBefore(hoy)) {
                 p.setDiasAtraso((int) ChronoUnit.DAYS.between(limite, hoy));
                 
