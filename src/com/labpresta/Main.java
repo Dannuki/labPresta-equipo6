@@ -9,6 +9,8 @@ import com.labpresta.vista.FrmRegistroEquipo;
 import com.labpresta.vista.VentanaPrincipal;
 import com.labpresta.logica.PrestamoService;
 import com.labpresta.vista.FrmGestionPrestamos;
+import com.labpresta.vista.FrmPrestamosVencidos;
+
 
 import javax.swing.*;
 
@@ -25,6 +27,7 @@ public class Main {
             menu.getBtnGestionEquipos().addActionListener(e -> abrirGestionEquipos(equipoService));
             menu.getBtnGestionUsuarios().addActionListener(e -> abrirGestionUsuarios(usuarioService));
             menu.getBtnGestionPrestamos().addActionListener(e -> abrirGestionPrestamos(prestamoService));
+            menu.getBtnPrestamosVencidos().addActionListener(e -> abrirPrestamosVencidos());
 
             menu.setVisible(true);
         });
@@ -84,4 +87,10 @@ public class Main {
         vistaGestion.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         vistaGestion.setVisible(true);
     }
+    private static void abrirPrestamosVencidos() {
+        FrmPrestamosVencidos vistaVencidos = new FrmPrestamosVencidos();
+        vistaVencidos.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        vistaVencidos.setVisible(true);
+    }
+
 }
