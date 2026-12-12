@@ -32,4 +32,19 @@ class PrestamoServiceTest {
         assertEquals(1, vencidos.size());
         assertEquals(1, vencidos.get(0).getDiasAtraso());
     }
+
+    @Test
+    void cp2_detectaPrestamoVencidoConVariosDiasDeAtraso() {
+        PrestamoService service = new PrestamoService();
+        Prestamo p = new Prestamo();
+        p.setId(2);
+        p.setFechaLimite("2026-12-06"); // 5 dias de atraso respecto al 11 dic
+        p.setEstado("Activo");
+
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+        List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
+
+        assertEquals(1, vencidos.size());
+        assertEquals(5, vencidos.get(0).getDiasAtraso());
+    }
 }
