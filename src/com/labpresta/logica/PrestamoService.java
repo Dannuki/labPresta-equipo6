@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class PrestamoService {
@@ -210,6 +211,7 @@ public class PrestamoService {
                 vencidos.add(p);
             }
         }
+        vencidos.sort((a, b) -> Integer.compare(b.getDiasAtraso(), a.getDiasAtraso()));
         return vencidos;
     }
 }
