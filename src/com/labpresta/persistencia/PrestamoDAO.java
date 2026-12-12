@@ -73,6 +73,32 @@ public class PrestamoDAO {
         return lista;
     }
 
+        public List<Prestamo> listarActivosConDetalle() {
+        List<Prestamo> lista = new ArrayList<>();
+        String sql = "SELECT p.id_prestamo, p.codigo_equipo, e.tipo || ' - ' || e.descripcion AS nombre_equipo, "
+                   + "p.cedula_usuario, u.nombre_completo, u.telefono, "
+                   + "p.fecha_prestamo, p.fecha_limite, p.fecha_devolucion "
+                   + "FROM prestamos p "
+                   + "LEFT JOIN equipos e ON p.codigo_equipo = e.codigo "
+                   + "LEFT JOIN usuarios u ON p.cedula_usuario = u.cedula "
+                   + "WHERE p.fecha_devolucion IS NULL";
+        try (Connection conn = ConexionDB.conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Prestamo p = mapearPrestamo(rs);
+                p.setEstado("Activo");
+                p.setNombreEquipo(rs.getString("nombre_equipo"));
+                p.setNombreUsuario(rs.getString("nombre_completo"));
+                p.setTelefonoUsuario(rs.getString("telefono"));
+                lista.add(p);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al listar préstamos activos con detalle: " + e.getMessage());
+        }
+        return lista;
+    }
+
     private Prestamo mapearPrestamo(ResultSet rs) throws SQLException {
         return new Prestamo(
                 rs.getInt("id_prestamo"),
