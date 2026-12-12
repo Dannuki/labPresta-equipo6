@@ -60,4 +60,18 @@ class PrestamoServiceTest {
         assertTrue(vencidos.isEmpty());
     }
 
+    @Test
+    void cp4_noIncluyePrestamoConFechaLimiteFutura() {
+        PrestamoService service = new PrestamoService();
+        Prestamo p = new Prestamo();
+        p.setId(4);
+        p.setFechaLimite("2026-12-15"); // Fecha limite futura respecto al 11 dic
+        p.setEstado("Activo");
+
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+        List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
+
+        assertTrue(vencidos.isEmpty());
+    }
+
 }
