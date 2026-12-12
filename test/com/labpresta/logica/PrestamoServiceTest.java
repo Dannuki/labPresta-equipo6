@@ -2,8 +2,6 @@ package com.labpresta.logica;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 
 import com.labpresta.modelo.Prestamo;
