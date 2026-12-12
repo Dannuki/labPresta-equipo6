@@ -104,4 +104,35 @@ class PrestamoServiceTest {
         assertTrue(vencidos.isEmpty());
     }
 
+    @Test
+    void cp7_ordenaMultiplesPrestamosVencidosDeMayorAMenorAtraso() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+
+        Prestamo atraso2Dias = new Prestamo();
+        atraso2Dias.setId(1);
+        atraso2Dias.setFechaLimite("2026-12-09"); 
+        atraso2Dias.setEstado("Activo");
+
+        Prestamo atraso6Dias = new Prestamo();
+        atraso6Dias.setId(2);
+        atraso6Dias.setFechaLimite("2026-12-05"); 
+        atraso6Dias.setEstado("Activo");
+
+        Prestamo atraso4Dias = new Prestamo();
+        atraso4Dias.setId(3);
+        atraso4Dias.setFechaLimite("2026-12-07"); 
+        atraso4Dias.setEstado("Activo");
+
+        List<Prestamo> resultado = service.obtenerPrestamosVencidos(
+                List.of(atraso2Dias, atraso6Dias, atraso4Dias), hoy
+        );
+
+        assertEquals(3, resultado.size());
+        assertEquals(2, resultado.get(0).getId()); 
+        assertEquals(3, resultado.get(1).getId()); 
+        assertEquals(1, resultado.get(2).getId()); 
+    }
+
+
 }
