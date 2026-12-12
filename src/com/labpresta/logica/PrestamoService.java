@@ -197,17 +197,17 @@ public class PrestamoService {
         }
         List<Prestamo> vencidos = new ArrayList<>();
         for (Prestamo p : prestamos) {
-            LocalDate limite = LocalDate.parse(p.getFechaLimite());
-            if (limite.isBefore(hoy)) {
-                p.setDiasAtraso((int) ChronoUnit.DAYS.between(limite, hoy));
-                vencidos.add(p);
+            if ("Devuelto".equalsIgnoreCase(p.getEstado())
+                    || (p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank())) {
+                continue;
             }
             if (p.getFechaLimite() == null || p.getFechaLimite().isBlank()) {
                 continue;
             }
-            if ("Devuelto".equalsIgnoreCase(p.getEstado())
-                    || (p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank())) {
-                continue;
+            LocalDate limite = LocalDate.parse(p.getFechaLimite());
+            if (limite.isBefore(hoy)) {
+                p.setDiasAtraso((int) ChronoUnit.DAYS.between(limite, hoy));
+                vencidos.add(p);
             }
         }
         return vencidos;
