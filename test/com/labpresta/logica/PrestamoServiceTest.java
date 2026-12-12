@@ -133,7 +133,7 @@ class PrestamoServiceTest {
         assertEquals(3, resultado.get(1).getId()); 
         assertEquals(1, resultado.get(2).getId()); 
     }
-    
+
     @Test
     void cp8_muestraEquipoUsuarioTelefonoYDiasDeAtraso() {
         PrestamoService service = new PrestamoService();
@@ -152,6 +152,20 @@ class PrestamoServiceTest {
         assertEquals("EQ-08", vencidos.get(0).getCodigoEquipo());
         assertEquals("1723456789", vencidos.get(0).getCedulaUsuario());
         assertEquals(2, vencidos.get(0).getDiasAtraso());
+    }
+
+    @Test
+    void cp9_sinPrestamosVencidosRetornaListaVacia() {
+        PrestamoService service = new PrestamoService();
+        Prestamo p = new Prestamo();
+        p.setId(9);
+        p.setFechaLimite("2026-12-11"); // vence hoy: no esta vencido
+        p.setEstado("Activo");
+
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+        List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
+
+        assertTrue(vencidos.isEmpty());
     }
 
 
