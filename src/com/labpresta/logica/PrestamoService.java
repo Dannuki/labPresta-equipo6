@@ -195,7 +195,6 @@ public class PrestamoService {
         if (prestamos == null) {
             return new ArrayList<>();
         }
-
         List<Prestamo> vencidos = new ArrayList<>();
         for (Prestamo p : prestamos) {
             LocalDate limite = LocalDate.parse(p.getFechaLimite());
@@ -204,6 +203,10 @@ public class PrestamoService {
                 vencidos.add(p);
             }
             if (p.getFechaLimite() == null || p.getFechaLimite().isBlank()) {
+                continue;
+            }
+            if ("Devuelto".equalsIgnoreCase(p.getEstado())
+                    || (p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank())) {
                 continue;
             }
         }
