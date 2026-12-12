@@ -8,6 +8,9 @@ public class Prestamo {
     private String fechaLimite;
     private String fechaDevolucion;
 
+    public Prestamo() {
+    }
+
     public Prestamo(String codigoEquipo, String cedulaUsuario, String fechaPrestamo, String fechaLimite) {
         this.codigoEquipo = codigoEquipo;
         this.cedulaUsuario = cedulaUsuario;
@@ -72,5 +75,25 @@ public class Prestamo {
 
     public void setFechaDevolucion(String fechaDevolucion) {
         this.fechaDevolucion = fechaDevolucion;
+    }
+
+    private int diasAtraso;
+
+    public int getDiasAtraso() {
+        return diasAtraso;
+    }
+
+    public void setDiasAtraso(int diasAtraso) {
+        this.diasAtraso = diasAtraso;
+    }
+
+    private String estado;
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 }

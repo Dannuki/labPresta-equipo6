@@ -8,6 +8,8 @@ import com.labpresta.persistencia.PrestamoDAO;
 import com.labpresta.persistencia.UsuarioDAO;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PrestamoService {
@@ -68,8 +70,8 @@ public class PrestamoService {
         }
         if (!"Disponible".equalsIgnoreCase(equipoEncontrado.getEstado())) {
             throw new IllegalArgumentException(
-                    "El equipo '" + codigoLimpio + "' no esta disponible (Estado actual: " + equipoEncontrado.getEstado() + ")."
-            );
+                    "El equipo '" + codigoLimpio + "' no esta disponible (Estado actual: "
+                            + equipoEncontrado.getEstado() + ").");
         }
 
         String fechaLimite = calcularFechaLimite(fechaLimpia, usuarioEncontrado.getTipo());
@@ -83,7 +85,8 @@ public class PrestamoService {
 
         boolean estadoActualizado = equipoDAO.actualizarEstado(codigoLimpio, "Prestado");
         if (!estadoActualizado) {
-            throw new RuntimeException("El prestamo se guardo, pero no se pudo actualizar el estado del equipo a Prestado.");
+            throw new RuntimeException(
+                    "El prestamo se guardo, pero no se pudo actualizar el estado del equipo a Prestado.");
         }
     }
 
@@ -107,7 +110,7 @@ public class PrestamoService {
         return null;
     }
 
-     public String devolverEquipo(int idPrestamo, String codigoEquipo, String fechaDevolucionStr) {
+    public String devolverEquipo(int idPrestamo, String codigoEquipo, String fechaDevolucionStr) {
         if (idPrestamo <= 0) {
             throw new IllegalArgumentException("Debe seleccionar un prestamo activo valido.");
         }
@@ -135,7 +138,8 @@ public class PrestamoService {
 
         LocalDate fechaPrestamo = LocalDate.parse(prestamoActivo.getFechaPrestamo());
         if (fechaDevolucion.isBefore(fechaPrestamo)) {
-            throw new IllegalArgumentException("La fecha de devolucion no puede ser anterior a la fecha de prestamo (" + fechaPrestamo + ").");
+            throw new IllegalArgumentException(
+                    "La fecha de devolucion no puede ser anterior a la fecha de prestamo (" + fechaPrestamo + ").");
         }
 
         String codigoLimpio = codigoEquipo.trim().toUpperCase();
@@ -185,5 +189,17 @@ public class PrestamoService {
             }
         }
         return null;
+    }
+
+    public List<Prestamo> obtenerPrestamosVencidos(List<Prestamo> prestamos, LocalDate hoy) {
+        List<Prestamo> vencidos = new ArrayList<>();
+        for (Prestamo p : prestamos) {
+            LocalDate limite = LocalDate.parse(p.getFechaLimite());
+            if (limite.isBefore(hoy)) {
+                p.setDiasAtraso((int) ChronoUnit.DAYS.between(limite, hoy));
+                vencidos.add(p);
+            }
+        }
+        return vencidos;
     }
 }

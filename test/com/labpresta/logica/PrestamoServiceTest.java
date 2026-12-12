@@ -2,9 +2,13 @@ package com.labpresta.logica;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
+import com.labpresta.modelo.Prestamo;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class PrestamoServiceTest {
 
@@ -22,10 +26,10 @@ class PrestamoServiceTest {
         p.setFechaLimite("2026-12-10"); // Vencio ayer
         p.setEstado("Activo");
 
-    LocalDate hoy = LocalDate.of(2026, 12, 11);
-    List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+        List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
 
-    assertEquals(1, vencidos.size());
-    assertEquals(1, vencidos.get(0).getDiasAtraso());
+        assertEquals(1, vencidos.size());
+        assertEquals(1, vencidos.get(0).getDiasAtraso());
     }
 }
