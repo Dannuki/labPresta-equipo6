@@ -7,6 +7,11 @@ public class Prestamo {
     private String fechaPrestamo;
     private String fechaLimite;
     private String fechaDevolucion;
+    private int diasAtraso;
+    private String estado;
+    private String nombreEquipo;
+    private String nombreUsuario;
+    private String telefonoUsuario;
 
     public Prestamo() {
     }
@@ -77,8 +82,6 @@ public class Prestamo {
         this.fechaDevolucion = fechaDevolucion;
     }
 
-    private int diasAtraso;
-
     public int getDiasAtraso() {
         return diasAtraso;
     }
@@ -87,13 +90,35 @@ public class Prestamo {
         this.diasAtraso = diasAtraso;
     }
 
-    private String estado;
-
     public String getEstado() {
         return estado;
     }
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public String getNombreEquipo() {
+        return nombreEquipo;
+    }
+
+    public void setNombreEquipo(String nombreEquipo) {
+        this.nombreEquipo = nombreEquipo;
+    }
+
+    public String getNombreUsuario() {
+        return nombreUsuario;
+    }
+
+    public void setNombreUsuario(String nombreUsuario) {
+        this.nombreUsuario = nombreUsuario;
+    }
+
+    public String getTelefonoUsuario() {
+        return telefonoUsuario;
+    }
+
+    public void setTelefonoUsuario(String telefonoUsuario) {
+        this.telefonoUsuario = telefonoUsuario;
     }
 }
