@@ -208,9 +208,27 @@ public class PrestamoService {
             LocalDate limite = LocalDate.parse(p.getFechaLimite());
             if (limite.isBefore(hoy)) {
                 p.setDiasAtraso((int) ChronoUnit.DAYS.between(limite, hoy));
-                vencidos.add(p);
+                
+             if (p.getCodigoEquipo() != null) {
+                Equipo eq = buscarEquipoPorCodigo(p.getCodigoEquipo());
+                if (eq != null) {
+                    p.setNombreEquipo(eq.getTipo() + " - " + eq.getDescripcion());
+                }
             }
-        }
+            if (p.getCedulaUsuario() != null) {
+                Usuario u = buscarUsuarioPorCedula(p.getCedulaUsuario());
+                if (u != null) {
+                    p.setNombreUsuario(u.getNombreCompleto());
+                    p.setTelefonoUsuario(u.getTelefono());
+                }
+            }
+            if (p.getTelefonoUsuario() == null || p.getTelefonoUsuario().isBlank()) {
+                p.setTelefonoUsuario("Sin registrar");
+            }
+
+            vencidos.add(p);
+      }
+    }
         vencidos.sort((a, b) -> Integer.compare(b.getDiasAtraso(), a.getDiasAtraso()));
         return vencidos;
     }
