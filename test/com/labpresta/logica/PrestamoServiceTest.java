@@ -74,4 +74,19 @@ class PrestamoServiceTest {
         assertTrue(vencidos.isEmpty());
     }
 
+    @Test
+    void cp5_noIncluyePrestamoYaDevueltoATiempo() {
+        PrestamoService service = new PrestamoService();
+        Prestamo p = new Prestamo();
+        p.setId(5);
+        p.setFechaLimite("2026-12-08"); // La fecha limite ya paso...
+        p.setFechaDevolucion("2026-12-07"); // ...pero ya se devolvio a tiempo
+        p.setEstado("Devuelto");
+
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+        List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
+
+        assertTrue(vencidos.isEmpty());
+    }
+
 }
