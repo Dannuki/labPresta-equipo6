@@ -47,4 +47,19 @@ class PrestamoServiceTest {
         assertEquals(1, vencidos.size());
         assertEquals(5, vencidos.get(0).getDiasAtraso());
     }
+
+    @Test
+    void cp3_noIncluyePrestamoCuyaFechaLimiteEsHoy() {
+        PrestamoService service = new PrestamoService();
+        Prestamo p = new Prestamo();
+        p.setId(3);
+        p.setFechaLimite("2026-12-11"); // Vence hoy mismo
+        p.setEstado("Activo");
+
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+        List<Prestamo> vencidos = service.obtenerPrestamosVencidos(List.of(p), hoy);
+
+        assertTrue(vencidos.isEmpty());
+    }
+
 }
