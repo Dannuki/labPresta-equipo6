@@ -192,6 +192,9 @@ public class PrestamoService {
     }
 
     public List<Prestamo> obtenerPrestamosVencidos(List<Prestamo> prestamos, LocalDate hoy) {
+        if (prestamos == null) {
+        return new ArrayList<>();
+        }
         List<Prestamo> vencidos = new ArrayList<>();
         for (Prestamo p : prestamos) {
             LocalDate limite = LocalDate.parse(p.getFechaLimite());
