@@ -257,11 +257,12 @@ public class PrestamoService {
 
         if (tardias >= 2 && ultimaDevolucionTardia != null) {
             LocalDate fechaDesbloqueo = ultimaDevolucionTardia.plusDays(7);
-            if (!hoy.isAfter(fechaDesbloqueo)) {
+            if (hoy.isBefore(fechaDesbloqueo)) {
                 throw new IllegalArgumentException(
                         "Usuario bloqueado por acumular devoluciones tardias. Podra solicitar prestamos desde: " + fechaDesbloqueo
                 );
             }
         }
+
     }
 }
