@@ -186,5 +186,23 @@ class PrestamoServiceTest {
 
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(tardio1), hoy));
     }
+    
+    @Test
+    void cp3_huC5_usuarioConDosTardiasDentroDe7DiasQuedaBloqueadoConFecha() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 11); // Día 1 después de la 2da tardía
+
+        Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-02");
+        tardio1.setFechaDevolucion("2026-12-04"); // 1ra tardía
+
+        Prestamo tardio2 = new Prestamo("LAP-02", "1712345678", "2026-12-07", "2026-12-08");
+        tardio2.setFechaDevolucion("2026-12-10"); // 2da tardía -> bloqueado 7 días (hasta 2026-12-17)
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), hoy)
+        );
+        assertTrue(ex.getMessage().contains("2026-12-17"));
+    }
 
 }
