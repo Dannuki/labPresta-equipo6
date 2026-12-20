@@ -56,6 +56,8 @@ public class PrestamoService {
             throw new IllegalArgumentException("La fecha de prestamo es obligatoria.");
         }
 
+        validarBloqueoUsuario(cedulaLimpia, prestamoDAO.listarHistorial(), LocalDate.parse(fechaLimpia));
+
         String codigoLimpio = codigoEquipo.trim().toUpperCase();
         String cedulaLimpia = cedulaUsuario.trim();
         String fechaLimpia = fechaPrestamoStr.trim();
