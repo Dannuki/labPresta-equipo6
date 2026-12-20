@@ -223,4 +223,18 @@ class PrestamoServiceTest {
         assertTrue(ex.getMessage().contains("2026-12-17"));
     }
 
+    @Test
+    void cp5_huC5_usuarioConDosTardiasEnDia7QuedaDesbloqueado() {
+        PrestamoService service = new PrestamoService();
+        LocalDate dia7 = LocalDate.of(2026, 12, 17);
+
+        Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-02");
+        tardio1.setFechaDevolucion("2026-12-04");
+
+        Prestamo tardio2 = new Prestamo("LAP-02", "1712345678", "2026-12-07", "2026-12-08");
+        tardio2.setFechaDevolucion("2026-12-10");
+
+        assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), dia7));
+    }
+
 }
