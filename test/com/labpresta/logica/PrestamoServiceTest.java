@@ -175,5 +175,16 @@ class PrestamoServiceTest {
 
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(), hoy));
     }
+    
+    @Test
+    void cp2_huC5_usuarioConUnaDevolucionTardiaNoSeBloquea() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+
+        Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-05", "2026-12-06");
+        tardio1.setFechaDevolucion("2026-12-08"); // Devuelto 2 días tarde (1 sola tardía)
+
+        assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(tardio1), hoy));
+    }
 
 }
