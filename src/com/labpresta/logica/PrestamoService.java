@@ -56,8 +56,6 @@ public class PrestamoService {
             throw new IllegalArgumentException("La fecha de prestamo es obligatoria.");
         }
 
-        validarBloqueoUsuario(cedulaLimpia, prestamoDAO.listarHistorial(), LocalDate.parse(fechaLimpia));
-
         String codigoLimpio = codigoEquipo.trim().toUpperCase();
         String cedulaLimpia = cedulaUsuario.trim();
         String fechaLimpia = fechaPrestamoStr.trim();
@@ -66,6 +64,8 @@ public class PrestamoService {
         if (usuarioEncontrado == null) {
             throw new IllegalArgumentException("No existe un usuario registrado con la cedula '" + cedulaLimpia + "'.");
         }
+
+        validarBloqueoUsuario(cedulaLimpia, prestamoDAO.listarHistorial(), LocalDate.parse(fechaLimpia));
 
         Equipo equipoEncontrado = buscarEquipoPorCodigo(codigoLimpio);
         if (equipoEncontrado == null) {
