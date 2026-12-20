@@ -167,6 +167,13 @@ class PrestamoServiceTest {
 
         assertTrue(vencidos.isEmpty());
     }
+    
+    @Test
+    void cp1_huC5_usuarioConCeroDevolucionesTardiasPuedePrestar() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
 
+        assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(), hoy));
+    }
 
 }
