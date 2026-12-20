@@ -233,4 +233,24 @@ public class PrestamoService {
         vencidos.sort((a, b) -> Integer.compare(b.getDiasAtraso(), a.getDiasAtraso()));
         return vencidos;
     }
+
+    public void validarBloqueoUsuario(String cedulaUsuario, List<Prestamo> historialPrestamos, LocalDate hoy) {
+        if (historialPrestamos == null || historialPrestamos.isEmpty()) {
+            return;
+        }
+        int tardias = 0;
+        for (Prestamo p : historialPrestamos) {
+            if (p.getCedulaUsuario() != null && p.getCedulaUsuario().equalsIgnoreCase(cedulaUsuario)
+                    && p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank()) {
+                LocalDate limite = LocalDate.parse(p.getFechaLimite());
+                LocalDate devolucion = LocalDate.parse(p.getFechaDevolucion());
+                if (devolucion.isAfter(limite)) {
+                    tardias++;
+                }
+            }
+        }
+        if (tardias < 2) {
+            return;
+        }
+    }
 }
