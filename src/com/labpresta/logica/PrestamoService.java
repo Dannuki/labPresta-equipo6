@@ -239,6 +239,8 @@ public class PrestamoService {
             return;
         }
         int tardias = 0;
+        LocalDate ultimaDevolucionTardia = null;
+
         for (Prestamo p : historialPrestamos) {
             if (p.getCedulaUsuario() != null && p.getCedulaUsuario().equalsIgnoreCase(cedulaUsuario)
                     && p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank()) {
@@ -246,11 +248,20 @@ public class PrestamoService {
                 LocalDate devolucion = LocalDate.parse(p.getFechaDevolucion());
                 if (devolucion.isAfter(limite)) {
                     tardias++;
+                    if (ultimaDevolucionTardia == null || devolucion.isAfter(ultimaDevolucionTardia)) {
+                        ultimaDevolucionTardia = devolucion;
+                    }
                 }
             }
         }
-        if (tardias < 2) {
-            return;
+
+        if (tardias >= 2 && ultimaDevolucionTardia != null) {
+            LocalDate fechaDesbloqueo = ultimaDevolucionTardia.plusDays(7);
+            if (!hoy.isAfter(fechaDesbloqueo)) {
+                throw new IllegalArgumentException(
+                        "Usuario bloqueado por acumular devoluciones tardias. Podra solicitar prestamos desde: " + fechaDesbloqueo
+                );
+            }
         }
     }
 }
