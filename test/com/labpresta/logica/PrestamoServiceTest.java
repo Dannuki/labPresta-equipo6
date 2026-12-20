@@ -21,7 +21,7 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(1);
-        p.setFechaLimite("2026-12-10"); // Vencio ayer
+        p.setFechaLimite("2026-12-10");
         p.setEstado("Activo");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -36,7 +36,7 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(2);
-        p.setFechaLimite("2026-12-06"); // 5 dias de atraso respecto al 11 dic
+        p.setFechaLimite("2026-12-06");
         p.setEstado("Activo");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -51,7 +51,7 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(3);
-        p.setFechaLimite("2026-12-11"); // Vence hoy mismo
+        p.setFechaLimite("2026-12-11");
         p.setEstado("Activo");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -65,7 +65,7 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(4);
-        p.setFechaLimite("2026-12-15"); // Fecha limite futura respecto al 11 dic
+        p.setFechaLimite("2026-12-15");
         p.setEstado("Activo");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -79,8 +79,8 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(5);
-        p.setFechaLimite("2026-12-08"); // La fecha limite ya paso...
-        p.setFechaDevolucion("2026-12-07"); // ...pero ya se devolvio a tiempo
+        p.setFechaLimite("2026-12-08");
+        p.setFechaDevolucion("2026-12-07");
         p.setEstado("Devuelto");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -94,8 +94,8 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(6);
-        p.setFechaLimite("2026-12-05"); 
-        p.setFechaDevolucion("2026-12-08"); 
+        p.setFechaLimite("2026-12-05");
+        p.setFechaDevolucion("2026-12-08");
         p.setEstado("Devuelto");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -111,17 +111,17 @@ class PrestamoServiceTest {
 
         Prestamo atraso2Dias = new Prestamo();
         atraso2Dias.setId(1);
-        atraso2Dias.setFechaLimite("2026-12-09"); 
+        atraso2Dias.setFechaLimite("2026-12-09");
         atraso2Dias.setEstado("Activo");
 
         Prestamo atraso6Dias = new Prestamo();
         atraso6Dias.setId(2);
-        atraso6Dias.setFechaLimite("2026-12-05"); 
+        atraso6Dias.setFechaLimite("2026-12-05");
         atraso6Dias.setEstado("Activo");
 
         Prestamo atraso4Dias = new Prestamo();
         atraso4Dias.setId(3);
-        atraso4Dias.setFechaLimite("2026-12-07"); 
+        atraso4Dias.setFechaLimite("2026-12-07");
         atraso4Dias.setEstado("Activo");
 
         List<Prestamo> resultado = service.obtenerPrestamosVencidos(
@@ -129,9 +129,9 @@ class PrestamoServiceTest {
         );
 
         assertEquals(3, resultado.size());
-        assertEquals(2, resultado.get(0).getId()); 
-        assertEquals(3, resultado.get(1).getId()); 
-        assertEquals(1, resultado.get(2).getId()); 
+        assertEquals(2, resultado.get(0).getId());
+        assertEquals(3, resultado.get(1).getId());
+        assertEquals(1, resultado.get(2).getId());
     }
 
     @Test
@@ -159,7 +159,7 @@ class PrestamoServiceTest {
         PrestamoService service = new PrestamoService();
         Prestamo p = new Prestamo();
         p.setId(9);
-        p.setFechaLimite("2026-12-11"); // vence hoy: no esta vencido
+        p.setFechaLimite("2026-12-11");
         p.setEstado("Activo");
 
         LocalDate hoy = LocalDate.of(2026, 12, 11);
@@ -167,7 +167,7 @@ class PrestamoServiceTest {
 
         assertTrue(vencidos.isEmpty());
     }
-    
+
     @Test
     void cp1_huC5_usuarioConCeroDevolucionesTardiasPuedePrestar() {
         PrestamoService service = new PrestamoService();
@@ -175,32 +175,50 @@ class PrestamoServiceTest {
 
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(), hoy));
     }
-    
+
     @Test
     void cp2_huC5_usuarioConUnaDevolucionTardiaNoSeBloquea() {
         PrestamoService service = new PrestamoService();
         LocalDate hoy = LocalDate.of(2026, 12, 11);
 
         Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-05", "2026-12-06");
-        tardio1.setFechaDevolucion("2026-12-08"); // Devuelto 2 días tarde (1 sola tardía)
+        tardio1.setFechaDevolucion("2026-12-08");
 
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(tardio1), hoy));
     }
-    
+
     @Test
     void cp3_huC5_usuarioConDosTardiasDentroDe7DiasQuedaBloqueadoConFecha() {
         PrestamoService service = new PrestamoService();
-        LocalDate hoy = LocalDate.of(2026, 12, 11); // Día 1 después de la 2da tardía
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
 
         Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-02");
-        tardio1.setFechaDevolucion("2026-12-04"); // 1ra tardía
+        tardio1.setFechaDevolucion("2026-12-04");
 
         Prestamo tardio2 = new Prestamo("LAP-02", "1712345678", "2026-12-07", "2026-12-08");
-        tardio2.setFechaDevolucion("2026-12-10"); // 2da tardía -> bloqueado 7 días (hasta 2026-12-17)
+        tardio2.setFechaDevolucion("2026-12-10");
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
                 () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), hoy)
+        );
+        assertTrue(ex.getMessage().contains("2026-12-17"));
+    }
+
+    @Test
+    void cp4_huC5_usuarioConDosTardiasEnDia6SigueBloqueado() {
+        PrestamoService service = new PrestamoService();
+        LocalDate dia6 = LocalDate.of(2026, 12, 16);
+
+        Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-02");
+        tardio1.setFechaDevolucion("2026-12-04");
+
+        Prestamo tardio2 = new Prestamo("LAP-02", "1712345678", "2026-12-07", "2026-12-08");
+        tardio2.setFechaDevolucion("2026-12-10");
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), dia6)
         );
         assertTrue(ex.getMessage().contains("2026-12-17"));
     }
