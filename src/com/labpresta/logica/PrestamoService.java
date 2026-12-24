@@ -65,6 +65,8 @@ public class PrestamoService {
             throw new IllegalArgumentException("No existe un usuario registrado con la cedula '" + cedulaLimpia + "'.");
         }
 
+        // HU-C5: Validar bloqueo antes de registrar el prestamo o cambiar el estado del
+        // equipo
         validarBloqueoUsuario(cedulaLimpia, prestamoDAO.listarHistorial(), LocalDate.parse(fechaLimpia));
 
         Equipo equipoEncontrado = buscarEquipoPorCodigo(codigoLimpio);
@@ -237,14 +239,15 @@ public class PrestamoService {
     }
 
     public void validarBloqueoUsuario(String cedulaUsuario, List<Prestamo> historialPrestamos, LocalDate hoy) {
-        if (cedulaUsuario == null || cedulaUsuario.isBlank() || historialPrestamos == null || historialPrestamos.isEmpty()) {
+        if (cedulaUsuario == null || cedulaUsuario.isBlank() || historialPrestamos == null
+                || historialPrestamos.isEmpty()) {
             return;
         }
         int tardias = 0;
         LocalDate ultimaDevolucionTardia = null;
 
         for (Prestamo p : historialPrestamos) {
-             if (p.getCedulaUsuario() != null && p.getCedulaUsuario().trim().equalsIgnoreCase(cedulaUsuario.trim())
+            if (p.getCedulaUsuario() != null && p.getCedulaUsuario().trim().equalsIgnoreCase(cedulaUsuario.trim())
                     && p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank()) {
                 LocalDate limite = LocalDate.parse(p.getFechaLimite().trim());
                 if (p.getFechaLimite() == null || p.getFechaLimite().isBlank()) {
