@@ -253,6 +253,7 @@ class PrestamoServiceTest {
                 () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2, tardio3), hoy));
         assertTrue(ex.getMessage().contains("2026-12-19"));
     }
+
     @Test
     void cp7_huC5_devolucionesEnFechaLimiteExactaNoSonTardias() {
         PrestamoService service = new PrestamoService();
@@ -265,7 +266,27 @@ class PrestamoServiceTest {
         aTiempo2.setFechaDevolucion("2026-12-10"); // fecha exacta
 
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(aTiempo1, aTiempo2), hoy));
-}
+    }
 
+    @Test
+    void cp8_huC5_usuarioABloqueadoNoAfectaAUsuarioB() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+
+        Prestamo tardioA1 = new Prestamo("LAP-01", "1711111111", "2026-12-01", "2026-12-02");
+        tardioA1.setFechaDevolucion("2026-12-04");
+
+        Prestamo tardioA2 = new Prestamo("LAP-02", "1711111111", "2026-12-07", "2026-12-08");
+        tardioA2.setFechaDevolucion("2026-12-10");
+
+        List<Prestamo> historial = List.of(tardioA1, tardioA2);
+
+        // Usuario A esta bloqueado
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.validarBloqueoUsuario("1711111111", historial, hoy));
+        // Usuario B no se ve afectado
+        assertDoesNotThrow(() -> service.validarBloqueoUsuario("1722222222", historial, hoy));
+    }
 
 }
