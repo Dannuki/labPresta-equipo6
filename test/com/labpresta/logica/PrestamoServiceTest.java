@@ -289,4 +289,24 @@ class PrestamoServiceTest {
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1722222222", historial, hoy));
     }
 
+    @Test
+    void cp9_huC5_usuarioBloqueadoNoGuardaPrestamoYEquipoSigueDisponible() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 11);
+
+        com.labpresta.modelo.Equipo equipo = new com.labpresta.modelo.Equipo("LAP-09", "Laptop", "Dell");
+        Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-02");
+        tardio1.setFechaDevolucion("2026-12-04");
+        Prestamo tardio2 = new Prestamo("LAP-02", "1712345678", "2026-12-07", "2026-12-08");
+        tardio2.setFechaDevolucion("2026-12-10");
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), hoy)
+        );
+
+        assertTrue(ex.getMessage().contains("2026-12-17"));
+        assertEquals("Disponible", equipo.getEstado());
+    }
+
 }
