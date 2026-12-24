@@ -125,8 +125,7 @@ class PrestamoServiceTest {
         atraso4Dias.setEstado("Activo");
 
         List<Prestamo> resultado = service.obtenerPrestamosVencidos(
-                List.of(atraso2Dias, atraso6Dias, atraso4Dias), hoy
-        );
+                List.of(atraso2Dias, atraso6Dias, atraso4Dias), hoy);
 
         assertEquals(3, resultado.size());
         assertEquals(2, resultado.get(0).getId());
@@ -200,8 +199,7 @@ class PrestamoServiceTest {
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), hoy)
-        );
+                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), hoy));
         assertTrue(ex.getMessage().contains("2026-12-17"));
     }
 
@@ -218,8 +216,7 @@ class PrestamoServiceTest {
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), dia6)
-        );
+                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), dia6));
         assertTrue(ex.getMessage().contains("2026-12-17"));
     }
 
@@ -235,6 +232,26 @@ class PrestamoServiceTest {
         tardio2.setFechaDevolucion("2026-12-10");
 
         assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2), dia7));
+    }
+
+    @Test
+    void cp6_huC5_usuarioConTresOMasTardiasBloqueadoDesdeLaUltima() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 14);
+
+        Prestamo tardio1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-02");
+        tardio1.setFechaDevolucion("2026-12-03");
+
+        Prestamo tardio2 = new Prestamo("LAP-02", "1712345678", "2026-12-04", "2026-12-05");
+        tardio2.setFechaDevolucion("2026-12-06");
+
+        Prestamo tardio3 = new Prestamo("LAP-03", "1712345678", "2026-12-08", "2026-12-09");
+        tardio3.setFechaDevolucion("2026-12-12"); // ultima tardia -> desbloqueo 2026-12-19
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2, tardio3), hoy));
+        assertTrue(ex.getMessage().contains("2026-12-19"));
     }
 
 }
