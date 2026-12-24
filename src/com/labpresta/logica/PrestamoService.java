@@ -247,6 +247,9 @@ public class PrestamoService {
             if (p.getCedulaUsuario() != null && p.getCedulaUsuario().equalsIgnoreCase(cedulaUsuario)
                     && p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank()) {
                 LocalDate limite = LocalDate.parse(p.getFechaLimite());
+                if (p.getFechaLimite() == null || p.getFechaLimite().isBlank()) {
+                    continue;
+                }
                 LocalDate devolucion = LocalDate.parse(p.getFechaDevolucion());
                 if (devolucion.isAfter(limite)) {
                     tardias++;
