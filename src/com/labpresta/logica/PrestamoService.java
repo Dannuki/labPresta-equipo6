@@ -208,30 +208,30 @@ public class PrestamoService {
                 continue;
             }
             LocalDate limite = LocalDate.parse(p.getFechaLimite());
-            
+
             if (limite.isBefore(hoy)) {
                 p.setDiasAtraso((int) ChronoUnit.DAYS.between(limite, hoy));
-                
-             if (p.getCodigoEquipo() != null) {
-                Equipo eq = buscarEquipoPorCodigo(p.getCodigoEquipo());
-                if (eq != null) {
-                    p.setNombreEquipo(eq.getTipo() + " - " + eq.getDescripcion());
-                }
-            }
-            if (p.getCedulaUsuario() != null) {
-                Usuario u = buscarUsuarioPorCedula(p.getCedulaUsuario());
-                if (u != null) {
-                    p.setNombreUsuario(u.getNombreCompleto());
-                    p.setTelefonoUsuario(u.getTelefono());
-                }
-            }
-            if (p.getTelefonoUsuario() == null || p.getTelefonoUsuario().isBlank()) {
-                p.setTelefonoUsuario("Sin registrar");
-            }
 
-            vencidos.add(p);
-      }
-    }
+                if (p.getCodigoEquipo() != null) {
+                    Equipo eq = buscarEquipoPorCodigo(p.getCodigoEquipo());
+                    if (eq != null) {
+                        p.setNombreEquipo(eq.getTipo() + " - " + eq.getDescripcion());
+                    }
+                }
+                if (p.getCedulaUsuario() != null) {
+                    Usuario u = buscarUsuarioPorCedula(p.getCedulaUsuario());
+                    if (u != null) {
+                        p.setNombreUsuario(u.getNombreCompleto());
+                        p.setTelefonoUsuario(u.getTelefono());
+                    }
+                }
+                if (p.getTelefonoUsuario() == null || p.getTelefonoUsuario().isBlank()) {
+                    p.setTelefonoUsuario("Sin registrar");
+                }
+
+                vencidos.add(p);
+            }
+        }
         vencidos.sort((a, b) -> Integer.compare(b.getDiasAtraso(), a.getDiasAtraso()));
         return vencidos;
     }
@@ -246,11 +246,11 @@ public class PrestamoService {
         for (Prestamo p : historialPrestamos) {
             if (p.getCedulaUsuario() != null && p.getCedulaUsuario().equalsIgnoreCase(cedulaUsuario)
                     && p.getFechaDevolucion() != null && !p.getFechaDevolucion().isBlank()) {
-                LocalDate limite = LocalDate.parse(p.getFechaLimite());
+                LocalDate limite = LocalDate.parse(p.getFechaLimite().trim());
                 if (p.getFechaLimite() == null || p.getFechaLimite().isBlank()) {
                     continue;
                 }
-                LocalDate devolucion = LocalDate.parse(p.getFechaDevolucion());
+                LocalDate devolucion = LocalDate.parse(p.getFechaDevolucion().trim());
                 if (devolucion.isAfter(limite)) {
                     tardias++;
                     if (ultimaDevolucionTardia == null || devolucion.isAfter(ultimaDevolucionTardia)) {
@@ -264,8 +264,8 @@ public class PrestamoService {
             LocalDate fechaDesbloqueo = ultimaDevolucionTardia.plusDays(7);
             if (hoy.isBefore(fechaDesbloqueo)) {
                 throw new IllegalArgumentException(
-                        "Usuario bloqueado por acumular devoluciones tardias. Podra solicitar prestamos desde: " + fechaDesbloqueo
-                );
+                        "Usuario bloqueado por acumular devoluciones tardias. Podra solicitar prestamos desde: "
+                                + fechaDesbloqueo);
             }
         }
 
