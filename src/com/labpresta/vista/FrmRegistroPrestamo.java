@@ -34,7 +34,7 @@ public class FrmRegistroPrestamo extends JFrame {
         this.prestamoService = prestamoService;
         txtFechaLimite.setEditable(false);
         txtFechaLimite.setText("Automática (1 o 3 días)");
-}
+    }
 
     public FrmRegistroPrestamo(PrestamoDAO prestamoDAO) {
         this.prestamoDAO = prestamoDAO != null ? prestamoDAO : new PrestamoDAO();
@@ -115,28 +115,35 @@ public class FrmRegistroPrestamo extends JFrame {
             try {
                 prestamoService.registrarPrestamo(codigoEquipo, cedulaUsuario, fechaPrestamoTexto);
                 JOptionPane.showMessageDialog(
-                    this,
-                    "Préstamo registrado exitosamente y equipo marcado como Prestado.",
-                    "Registro Exitoso",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
+                        this,
+                        "Préstamo registrado exitosamente y equipo marcado como Prestado.",
+                        "Registro Exitoso",
+                        JOptionPane.INFORMATION_MESSAGE);
                 dispose();
-                } catch (IllegalArgumentException ex) {
-                JOptionPane.showMessageDialog(this, ex.getMessage(), "Validación", JOptionPane.WARNING_MESSAGE);
-                }  catch (Exception ex) {
+            } catch (IllegalArgumentException ex) {
+                String titulo = ex.getMessage().toLowerCase().contains("bloqueado")
+                        ? "Usuario Bloqueado"
+                        : "Validación";
+                int tipoIcono = titulo.equals("Usuario Bloqueado")
+                        ? JOptionPane.ERROR_MESSAGE
+                        : JOptionPane.WARNING_MESSAGE;
+                JOptionPane.showMessageDialog(this, ex.getMessage(), titulo, tipoIcono);
+
+            } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                }
+            }
             return;
         }
 
-        if (codigoEquipo.isEmpty() || cedulaUsuario.isEmpty()
-                || fechaPrestamoTexto.isEmpty() || fechaLimiteTexto.isEmpty()) {
+        if (codigoEquipo.isEmpty() || cedulaUsuario.isEmpty() || fechaPrestamoTexto.isEmpty()
+                || fechaLimiteTexto.isEmpty())
+
+        {
             JOptionPane.showMessageDialog(
                     this,
                     "Todos los campos son obligatorios.",
                     "Campos incompletos",
-                    JOptionPane.WARNING_MESSAGE
-            );
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -150,8 +157,7 @@ public class FrmRegistroPrestamo extends JFrame {
                     this,
                     "Las fechas deben tener el formato válido YYYY-MM-DD (ejemplo: 2026-11-24).",
                     "Formato de fecha inválido",
-                    JOptionPane.WARNING_MESSAGE
-            );
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -160,8 +166,7 @@ public class FrmRegistroPrestamo extends JFrame {
                     this,
                     "La fecha límite no puede ser anterior a la fecha de préstamo.",
                     "Fechas inválidas",
-                    JOptionPane.WARNING_MESSAGE
-            );
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -169,8 +174,7 @@ public class FrmRegistroPrestamo extends JFrame {
                 codigoEquipo,
                 cedulaUsuario,
                 fechaPrestamo.format(FORMATO_FECHA),
-                fechaLimite.format(FORMATO_FECHA)
-        );
+                fechaLimite.format(FORMATO_FECHA));
 
         boolean guardado = prestamoDAO.registrarPrestamo(prestamo);
         if (guardado) {
@@ -178,16 +182,14 @@ public class FrmRegistroPrestamo extends JFrame {
                     this,
                     "Préstamo registrado exitosamente.",
                     "Registro Exitoso",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
+                    JOptionPane.INFORMATION_MESSAGE);
             dispose();
         } else {
             JOptionPane.showMessageDialog(
                     this,
                     "No se pudo registrar el préstamo. Verifique que el código de equipo y la cédula existan y no haya restricción de base de datos.",
                     "Error al guardar",
-                    JOptionPane.ERROR_MESSAGE
-            );
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
