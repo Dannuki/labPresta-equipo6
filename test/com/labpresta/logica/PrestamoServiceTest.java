@@ -253,5 +253,19 @@ class PrestamoServiceTest {
                 () -> service.validarBloqueoUsuario("1712345678", List.of(tardio1, tardio2, tardio3), hoy));
         assertTrue(ex.getMessage().contains("2026-12-19"));
     }
+    @Test
+    void cp7_huC5_devolucionesEnFechaLimiteExactaNoSonTardias() {
+        PrestamoService service = new PrestamoService();
+        LocalDate hoy = LocalDate.of(2026, 12, 15);
+
+        Prestamo aTiempo1 = new Prestamo("LAP-01", "1712345678", "2026-12-01", "2026-12-05");
+        aTiempo1.setFechaDevolucion("2026-12-05"); // fecha exacta
+
+        Prestamo aTiempo2 = new Prestamo("LAP-02", "1712345678", "2026-12-06", "2026-12-10");
+        aTiempo2.setFechaDevolucion("2026-12-10"); // fecha exacta
+
+        assertDoesNotThrow(() -> service.validarBloqueoUsuario("1712345678", List.of(aTiempo1, aTiempo2), hoy));
+}
+
 
 }
